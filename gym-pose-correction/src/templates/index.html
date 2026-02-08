@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Exercise Tracker</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="container">
+    <h1>AI Exercise Tracker</h1>
+    <form method="POST">
+      <label>Choose Camera Source:</label>
+      <select name="camera" id="camera" onchange="toggleIpInput()">
+        <option value="webcam">Laptop Webcam</option>
+        <option value="ipcam">Mobile IP Camera</option>
+      </select>
+
+      <div id="ipInput" style="display:none;">
+        <label>Enter IP Camera URL:</label>
+        <input type="text" name="ip_address" placeholder="http://192.168.1.20:8080/video">
+      </div>
+
+      <label>Choose Exercise:</label>
+      <select name="exercise">
+        <option value="pushups">Push-ups</option>
+        <option value="squats">Squats</option>
+        <option value="lunges">Stationary Lunges</option>
+      </select>
+
+      <button type="submit">Start Tracking</button>
+    </form>
+  </div>
+
+  <script>
+    function toggleIpInput() {
+      let cameraSelect = document.getElementById("camera");
+      let ipInput = document.getElementById("ipInput");
+      if (cameraSelect.value === "ipcam") {
+        ipInput.style.display = "block";
+      } else {
+        ipInput.style.display = "none";
+      }
+    }
+  </script>
+</body>
+</html>
